@@ -14,6 +14,7 @@
 from typing import List, Optional
 
 
+
 class ListNode:
     def __init__(self, val: int = 0, next: "Optional[ListNode]" = None):
         self.val = val
@@ -39,11 +40,18 @@ def to_list(head: Optional[ListNode]) -> List[int]:
 
 class Solution:
     def solve(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:
-        cur = l1
-        while cur is not None:
-            print(cur.val)
-            cur = cur.next
-        return None
+        dummy = ListNode(0)
+        tail = dummy
+        carry = 0                                # 新增：进位，一开始是 0
+        while l1 is not None and l2 is not None:
+            total = l1.val + l2.val + carry      # 改动：加上一位的进位
+            carry = total // 10                  # 新增：算出新的进位
+            tail.next = ListNode(total % 10)     # 改动：本位只留余数
+            tail = tail.next
+            l1 = l1.next
+            l2 = l2.next
+        print(to_list(dummy.next))
+        return dummy.next    
 
 
 if __name__ == "__main__":
