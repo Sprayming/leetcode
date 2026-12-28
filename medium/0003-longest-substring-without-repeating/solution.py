@@ -16,15 +16,13 @@
 class Solution:
     def solve(self, s: str) -> int:
         """返回 s 中不含重复字符的最长子串长度。"""
-        seen = set()
-        left = 0
         best = 0
-        for right in range(len(s)):
-            while s[right] in seen:
-                seen.remove(s[left])
-                left += 1
-            seen.add(s[right])
-            best = max(best, right - left + 1)
+        n = len(s)
+        for i in range(n):
+            for j in range(i+1,n+1):
+                sub = s[i:j]
+                if len(set(sub)) == len(sub):
+                    best = max(best, len(sub))
         return best
 
 
